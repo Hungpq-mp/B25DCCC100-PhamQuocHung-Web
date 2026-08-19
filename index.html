@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supabase</title>
+</head>
+<body>
+    <header>
+        <h1>Supabase đối với các dự án có sử dụng bản đồ và thuật toán tìm đường</h1>
+        <p>Với yêu cầu hiển thị các vị trí, địa danh, và thực hiện các phép toán không gian (ví dụ: tìm kiếm nhà trong bán kính nhất định)</p>
+        <hr>
+    </header>
+
+    <main>
+        <section>
+            <h2>1. Supabase là gì?</h2>
+            <p><strong>Supabase</strong> là một nền tảng Backend-as-a-Service (BaaS) mã nguồn mở, được xây dựng để trở thành giải pháp thay thế hoàn hảo cho Firebase. Thay vì sử dụng cơ sở dữ liệu NoSQL, Supabase cung cấp cho người dùng toàn bộ sức mạnh của hệ quản trị cơ sở dữ liệu quan hệ PostgreSQL.</p>
+            <p><strong>Nền tảng cốt lõi</strong> Trọng tâm của Supabase là hệ quản trị cơ sở dữ liệu quan hệ PostgreSQL tiêu chuẩn. Bạn có toàn quyền sử dụng sức mạnh của SQL, quan hệ dữ liệu (JOIN), chỉ mục (indexes), và các tiện ích mở rộng mạnh mẽ như PostGIS (xử lý dữ liệu bản đồ, vị trí địa lý).</p>
+        </section>
+
+        <section>
+            <h2>2. Hình ảnh minh họa</h2>
+            <p>
+                <img src="images/Supabase.png" alt="Logo chính thức của nền tảng Supabase" width="400">
+            </p>
+            <p>
+                <img src="https://cdn.prod.website-files.com/6542d8f9e468531067fe9978/67176a1c1a52862cf8c19385_Screenshot%202024-10-22%20at%2011.02.10-p-2000.png" alt="Giao diện quản trị Dashboard của dự án trên Supabase" width="600">
+            </p>
+        </section>
+
+        <section>
+            <h2>3. Các đặc điểm và tính năng nổi bật</h2>
+            <ul>
+                <li><strong>Cơ sở dữ liệu mạnh mẽ:</strong> Cung cấp một Database PostgreSQL chuyên dụng không bị giới hạn.</li>
+                <li><strong>Xác thực (Authentication):</strong> Tích hợp sẵn tính năng đăng nhập qua Email, Số điện thoại và các mạng xã hội (Google, GitHub, Apple...).</li>
+                <li><strong>Auto-generated APIs:</strong> Tự động tạo các API RESTful và GraphQL ngay khi bạn tạo bảng trong database.</li>
+                <li><strong>Realtime:</strong> Hỗ trợ lắng nghe và đồng bộ hóa dữ liệu theo thời gian thực thông qua WebSockets.</li>
+                <li><strong>Storage:</strong> Cung cấp nơi lưu trữ, quản lý và phân phối các tệp tin phương tiện lớn (hình ảnh, video, tài liệu).</li>
+                <li><strong>Edge Functions:</strong> Cho phép viết và chạy các hàm tùy chỉnh (Serverless functions) toàn cầu với độ trễ cực thấp.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Ưu điểm và hạn chế</h2>
+            
+                <section>
+                    <h3>Ưu điểm  </h3>
+                    <ul>
+                        <li><strong>Tiết kiệm thời gian xây dựng nền tảng:</strong> Có sẵn hệ thống đăng nhập và dịch vụ lưu trữ hình ảnh (rất quan trọng cho app đăng bán nhà). Bạn không cần mất hàng tuần viết API, có thể dồn toàn lực để làm giao diện bản đồ thật mượt mà.</li>
+                        <li><strong>Sức mạnh định vị có sẵn:</strong> Mặc định hỗ trợ PostGIS. Bạn có thể ngay lập tức thực hiện các truy vấn không gian phức tạp như "tìm nhà trong bán kính 2km xung quanh người dùng" hoặc "tìm nhà nằm trong khu vực bản đồ đang hiển thị".</li>
+                        <li><strong>Cập nhật thời gian thực (Realtime):</strong> Rất dễ để tích hợp tính năng nhắn tin trực tiếp giữa người mua và môi giới, hoặc làm cho các điểm ghim (marker) nhà trên bản đồ tự động đổi màu khi trạng thái chuyển sang "đã bán" mà không cần tải lại trang.</li>
+                        <li><strong>Tối ưu cho giai đoạn đầu:</strong> Gói miễn phí (Free Tier) của Supabase rất rộng rãi, cung cấp đủ tài nguyên để bạn hoàn thành đồ án hoặc ra mắt bản thử nghiệm (MVP) mà không tốn chi phí duy trì server hàng tháng.</li>
+                    </ul>
+
+                    <h3>Nhược điểm và Thách thức</h3>
+                    <ul>
+                        <li><strong>Đòi hỏi kiến thức SQL phức tạp:</strong> Các câu lệnh SQL của PostGIS để tính toán khoảng cách tọa độ khá phức tạp với người mới. Đồng thời, việc phân quyền dữ liệu (ví dụ: chỉ chủ nhà mới được sửa giá bán) đòi hỏi bạn phải viết chính sách bảo mật RLS bằng SQL rất chặt chẽ.</li>
+                        <li><strong>Hạn chế khi xử lý tác vụ nặng:</strong> Nếu dự án của bạn cần xử lý hình ảnh 360 độ/VR nặng, hoặc chạy các tác vụ ngầm tự động thu thập (crawl) giá nhà từ các trang web khác, các hàm Serverless của Supabase có thể không đáp ứng nổi. Khi đó, bạn sẽ phải dùng kèm thêm một máy chủ phụ bên ngoài.</li>
+                        <li><strong>Quản lý cấu trúc dữ liệu khắt khe:</strong> Dữ liệu bất động sản có rất nhiều thuộc tính đa dạng (hướng nhà, diện tích, pháp lý, tiện ích). Mỗi lần muốn thêm hoặc đổi tên thuộc tính khi dự án đang chạy thực tế, bạn phải cẩn thận thực hiện các bản cập nhật cấu trúc (Database Migrations) để không làm vỡ hệ thống.</li>
+                    </ul>
+                </section>
+        </section>
+
+        <section>
+            <h2>5. So sánh giữa Supabase(SQL) và MONGODB (NOSQL)</h2>
+            <table border="1" cellpadding="5" cellspacing="0">
+                <tr>
+                    <th>Yếu tố</th>
+                    <th>Dùng Supabase khi...</th>
+                    <th>Dùng MongoDB khi...</th>
+                </tr>
+                <tr>
+                    <td>Cấu trúc dữ liệu</td>
+                    <td>Dữ liệu có cấu trúc rõ ràng, cần tính toàn vẹn cao và nhiều mối quan hệ (Relationships).</td>
+                    <td>Thay đổi liên tục, dữ liệu có độ sâu và lồng nhau nhiều.</td>
+                </tr>
+                <tr>
+                    <td>Kiến trúc hệ thống</td>
+                    <td>Bạn muốn tự viết Backend API riêng để kiểm soát toàn bộ logic.</td>
+                    <td>Bạn muốn có sẵn API (GraphQL/REST) và Auth để đẩy nhanh tốc độ làm Frontend.</td>
+                </tr>
+                <tr>
+                    <td>Kỹ năng</td>
+                    <td>Team mạnh về Node.js và thích viết logic bằng code.</td>
+                    <td>Team hiểu biết về SQL, muốn tận dụng sức mạnh của RLS và Database Triggers.</td>
+                </tr>
+            </table>
+        </section>
+
+    
+
+
+    </main>
+
+    <footer>
+        <hr>
+        <h2>6. Liên kết tham khảo</h2>
+        <ul>
+            <li><a href="https://supabase.com/" target="_blank">Trang chủ chính thức của Supabase</a></li>
+            <li><a href="https://supabase.com/docs" target="_blank">Tài liệu hướng dẫn (Supabase Documentation)</a></li>
+            <li><a href="https://github.com/supabase/supabase" target="_blank">Mã nguồn mở trên GitHub</a></li>
+        </ul>
+     </footer>
+
+</body>
+</html>
